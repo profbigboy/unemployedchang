@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We are dropping soon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #d1121b;
+    --red-dark: #8f0a10;
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--red);
+    color: var(--white);
+    font-family: "Press Start 2P", "Courier New", monospace;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    image-rendering: pixelated;
+    position: relative;
+  }
+  /* chunky pixel grid */
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(var(--red-dark) 2px, transparent 2px),
+      linear-gradient(90deg, var(--red-dark) 2px, transparent 2px);
+    background-size: 24px 24px;
+    opacity: .35;
+    pointer-events: none;
+  }
+  /* CRT scanlines */
+  body::after {
+    content: "";
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(
+      to bottom, rgba(0,0,0,.18) 0, rgba(0,0,0,.18) 2px, transparent 2px, transparent 4px);
+    pointer-events: none;
+  }
+  main { position: relative; z-index: 1; padding: 24px; }
+  h1 {
+    font-size: clamp(20px, 5vw, 56px);
+    line-height: 1.5;
+    text-shadow: 4px 4px 0 var(--red-dark), 8px 8px 0 rgba(0,0,0,.35);
+  }
+  h2 {
+    margin-top: 40px;
+    font-size: clamp(14px, 3vw, 32px);
+    line-height: 1.5;
+    text-shadow: 3px 3px 0 var(--red-dark);
+  }
+  .cursor {
+    display: inline-block;
+    width: .7em; height: .18em;
+    margin-left: .25em;
+    background: var(--white);
+    box-shadow: 3px 3px 0 var(--red-dark);
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+</style>
+</head>
+<body>
+  <main>
+    <h1>We are dropping soon<span class="cursor"></span></h1>
+  </main>
+</body>
+</html>
